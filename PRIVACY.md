@@ -313,11 +313,11 @@ account service or analytics by these tools.
 
 ## Incoming MCP connections
 
-The [OpenBot MCP server](docs/openbot-mcp.md) is off by default. The owner or an admin selects the agents,
+The [OpenBot MCP server](https://github.com/nightly-labs/openbot/blob/main/docs/openbot-mcp.md) is off by default. The owner or an admin selects the agents,
 actions and resources that each app or peer can use. The agents can be any agents that are not hidden,
 also agents with Full access, Computer Use or added folders. Such an agent can act on this computer
 for the app as it does for you. The listener runs on loopback. If you
-configure [remote access](docs/openbot-mcp-remote.md), the HTTPS proxy can see requests,
+configure [remote access](https://github.com/nightly-labs/openbot/blob/main/docs/openbot-mcp-remote.md), the HTTPS proxy can see requests,
 credentials, responses and files. Only use a proxy that you trust. On an OpenBot Cloud server, a key
 can use a public HTTPS address of OpenBot instead. This is off until the owner or an admin selects it for
 a key. The requests, the key, the replies and the files then pass through OpenBot Signal, which can read
@@ -1894,7 +1894,7 @@ asks. The provider's CLI on the host receives the login; no token travels to the
 
 ## Obsidian plugin
 
-The [OpenBot plugin](apps/obsidian-plugin/README.md) reads text when you attach the open
+The [OpenBot plugin](https://github.com/nightly-labs/openbot/blob/main/apps/obsidian-plugin/README.md) reads text when you attach the open
 Markdown note or a selection. This includes unsaved changes. It keeps a copy in the panel
 until you remove it, replace it, send the message, change chats, or close the panel. It does
 not index the vault, open linked files, or change notes.

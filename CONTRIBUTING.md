@@ -15,7 +15,7 @@ You can open a pull request without an issue for:
 - Small improvements, alignments, and clean-ups that do not change how a feature works.
 - Translations and documentation.
 - A new provider, MCP app, or connector. Follow
-  [Integrations](docs/architecture/integrations.md) ("Add a provider", "Add an application",
+  [Integrations](https://github.com/nightly-labs/openbot/blob/main/docs/architecture/integrations.md) ("Add a provider", "Add an application",
   "Add a connector").
 
 These need an issue with the `approved` label before you write code:
@@ -61,7 +61,7 @@ bun run check
 bun run dev
 ```
 
-Coding agents skip `bun run check`: see [AGENTS.md, Checks](AGENTS.md#checks).
+Coding agents skip `bun run check`: see [AGENTS.md, Checks](https://github.com/nightly-labs/openbot/blob/main/AGENTS.md#checks).
 
 The supported toolchain is pinned in `package.json`. Use stable Bun 1.4.2, TypeScript 7, Vite 7, and the
 existing Biome configuration. Biome is the only lint and format tool. Do not add a second linter,
@@ -86,8 +86,8 @@ Type-only imports (`import type`) are erased by the compiler and stay allowed in
 2. Start a new branch from the current `main`. If `origin` points to this repository, run
    `git fetch origin main` and `git switch -c my-change origin/main`. For a fork, use the
    remote that points to `openbot-hub/openbot` in both commands.
-3. Test behavior changes and reproduced bugs as [AGENTS.md, Tests](AGENTS.md#tests) describes.
-4. Run `bun run check`. Coding agents do not: see [AGENTS.md, Checks](AGENTS.md#checks).
+3. Test behavior changes and reproduced bugs as [AGENTS.md, Tests](https://github.com/nightly-labs/openbot/blob/main/AGENTS.md#tests) describes.
+4. Run `bun run check`. Coding agents do not: see [AGENTS.md, Checks](https://github.com/nightly-labs/openbot/blob/main/AGENTS.md#checks).
 5. Describe user-visible changes, risks, and manual verification in the pull request. Link the
    issue that the pull request closes.
 
@@ -150,8 +150,8 @@ the check fails and the last completed report stays on the PR.
 NorbiAI uses `claude-opus-5-6` through Claude Code CLI (`claude`) on the runner Mac, always at `high`
 effort.
 
-The [workflow](.github/workflows/norbiai-review.yml) loads the runner, the
-[review profile](.github/norbiai-review-prompt.md) and the applicable nested `AGENTS.md` files from one
+The [workflow](https://github.com/nightly-labs/openbot/blob/main/.github/workflows/norbiai-review.yml) loads the runner, the
+[review profile](https://github.com/nightly-labs/openbot/blob/main/.github/norbiai-review-prompt.md) and the applicable nested `AGENTS.md` files from one
 commit. Automatic reviews use the PR base commit. Reviews requested in a comment use the default
 branch commit that triggered the workflow. The PR base still determines the full diff.
 Bun uses an empty config, `--no-env-file` and `--no-install`.
@@ -202,18 +202,18 @@ not load the pull request's rules, skills, hooks, plugins or MCP servers.
 ### Check NorbiAI review quality
 
 Run `bun scripts/norbiai-review-e2e.ts` to check the workflow. Run
-`bun scripts/norbiai-review-bench.ts` to verify the [20 benchmark cases](scripts/norbiai-review-cases.ts)
+`bun scripts/norbiai-review-bench.ts` to verify the [20 benchmark cases](https://github.com/nightly-labs/openbot/blob/main/scripts/norbiai-review-cases.ts)
 and the scoring rules with scripted replies. Neither command needs a model or writes to GitHub.
 Use a checkout with the recorded Git history.
 
-The [benchmark](scripts/norbiai-review-bench.ts) copies the full tree of the first parent of each
+The [benchmark](https://github.com/nightly-labs/openbot/blob/main/scripts/norbiai-review-bench.ts) copies the full tree of the first parent of each
 fix, so the reviewer can read callers as it does in CI. The broken review is a small pull request:
 its base does not have the code unit that holds the bug, and its change adds that unit back. A
 unit is the declaration, class member, switch case or object property around the target lines. If
 one unit is 150 lines or more, the benchmark goes into its outermost block that holds the target
 lines. The result file gives the added lines in `added`. The fixed review gets the real fix as its
 change, with the real title and body of the fix pull request from
-[`norbiai-review-case-prs.json`](scripts/norbiai-review-case-prs.json), as CI sends them. A blocker
+[`norbiai-review-case-prs.json`](https://github.com/nightly-labs/openbot/blob/main/scripts/norbiai-review-case-prs.json), as CI sends them. A blocker
 after the fix is then a possible false alarm. The broken review gets a neutral title and no body,
 because the real text describes the bug. Each run has a separate temporary repository with no
 original commit messages, prior findings or expected answers.
@@ -251,7 +251,7 @@ explicit threat-model note in the pull request.
 ## Translations
 
 English is the source text. A French or Japanese catalog can be partial: a key it does not have
-shows in English. To add a key, a translation or a language, follow [docs/i18n.md](docs/i18n.md) and
+shows in English. To add a key, a translation or a language, follow [docs/i18n.md](https://github.com/nightly-labs/openbot/blob/main/docs/i18n.md) and
 run `bun run i18n:check`.
 
 ## Dependencies
@@ -268,7 +268,7 @@ reason in the pull request. `bun pm untrusted` shows the blocked scripts.
 ## Licensing
 
 Each author of a pull request must sign the
-[OpenBot Contributor License Agreement](CLA.md). You keep the copyright in your contributions and
+[OpenBot Contributor License Agreement](https://github.com/nightly-labs/openbot/blob/main/CLA.md). You keep the copyright in your contributions and
 give Synthetify Labs sp. z o.o. a copyright and patent license to use them. Organization members,
 users with write access to this repository and bots do not sign.
 

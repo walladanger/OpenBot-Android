@@ -26,7 +26,7 @@ Read and follow [`DESIGN.md`](./DESIGN.md) before changing mobile UI.
 
 Render product text through catalog keys: `useText()` in a component, `currentText()` in a store
 or an `Alert.alert` callback, both from `@/shared/lib/text`. Mobile keys start with `mobile.`. Use
-`format` for numbers and dates, not `toLocaleString()`. See [docs/i18n.md](../../docs/i18n.md).
+`format` for numbers and dates, not `toLocaleString()`. See [docs/i18n.md](https://github.com/nightly-labs/openbot/blob/main/docs/i18n.md).
 
 ## Sheets
 
@@ -74,7 +74,7 @@ bun run doctor               # diagnose dependency and config issues
 bunx expo install --fix      # fix incompatible package versions
 ```
 
-Both are scoped to this app: `lint` is `biome check --max-diagnostics=none src`, which skips the rules that scan the whole project (the root `bun run mobile:lint` adds them from `biome.full.json`), and `typecheck` runs `codegen` before the type checker (`scripts/type-checker.ts`) when the codegen inputs changed. See "Execution and verification limits" above for when to run them, and [repository checks](../../AGENTS.md#checks) for the repository-wide commands worth avoiding and why.
+Both are scoped to this app: `lint` is `biome check --max-diagnostics=none src`, which skips the rules that scan the whole project (the root `bun run mobile:lint` adds them from `biome.full.json`), and `typecheck` runs `codegen` before the type checker (`scripts/type-checker.ts`) when the codegen inputs changed. See "Execution and verification limits" above for when to run them, and [repository checks](https://github.com/nightly-labs/openbot/blob/main/AGENTS.md#checks) for the repository-wide commands worth avoiding and why.
 
 ## Navigation & Routing
 
