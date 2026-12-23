@@ -16,6 +16,7 @@
         "@types/node": "catalog:",
         "tsrs": "0.16.0-ts7.1.0-dev.20260929",
         "typescript": "catalog:",
+        "vitest": "catalog:",
       },
     },
     "apps/mobile": {

@@ -94,7 +94,8 @@
     "mobile:lint": "biome check --config-path=biome.full.json --max-diagnostics=none apps/mobile/src",
     "mobile:typecheck": "bun run typecheck:mobile",
     "mobile:doctor": "bun run --cwd apps/mobile doctor",
-    "typecheck:mobile": "bun run --cwd apps/mobile typecheck"
+    "typecheck:mobile": "bun run --cwd apps/mobile typecheck",
+    "test": "vitest run --config .fork/vitest.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.13",
@@ -107,7 +108,8 @@
     "@openbot/user-errors": "workspace:*",
     "@types/node": "catalog:",
     "tsrs": "0.16.0-ts7.1.0-dev.20260929",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "patchedDependencies": {
     "expo@58.1.2": "patches/expo@58.1.2.patch",

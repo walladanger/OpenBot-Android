@@ -78,13 +78,17 @@ for (const [name, cmd] of Object.entries(up.scripts ?? {})) {
 }
 pruneScriptCalls(scripts);
 
-const devKeep = new Set(["@biomejs/biome", "@types/node", "tsrs", "typescript"]);
+const devKeep = new Set(["@biomejs/biome", "@types/node", "tsrs", "typescript", "vitest"]);
 const devDependencies = {};
 for (const [name, version] of Object.entries(up.devDependencies ?? {})) {
   if (devKeep.has(name) || (String(version).startsWith("workspace:") && workspaceNames.has(name))) {
     devDependencies[name] = version;
   }
 }
+
+// The phone unit tests run from .fork/vitest.config.ts, because upstream's
+// root vitest config belongs to the desktop app.
+scripts.test = "vitest run --config .fork/vitest.config.ts";
 
 const pkg = {
   name: "openbot-android",

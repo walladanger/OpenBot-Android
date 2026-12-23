@@ -27,6 +27,8 @@
     "biome.json",
     "bun.lock",
     "bunfig.toml",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "NOTICE",
     "PRIVACY.md",
@@ -35,15 +37,7 @@
     "tsconfig.base.json"
   ],
   "remove": [],
-  "own": [
-    ".fork/",
-    ".github/workflows/upstream-sync.yml",
-    "README.md",
-    "FORK.md"
-  ],
-  "postSync": [
-    "node",
-    ".fork/post-sync.mjs"
-  ],
-  "check": "bun run typecheck:mobile"
+  "own": [".fork/", ".github/workflows/upstream-sync.yml", "README.md", "FORK.md"],
+  "postSync": ["node", ".fork/post-sync.mjs"],
+  "check": "bun run typecheck:mobile && bun run test"
 }
