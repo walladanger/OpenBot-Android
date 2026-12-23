@@ -1,0 +1,49 @@
+{
+  "upstream": "https://github.com/nightly-labs/openbot.git",
+  "branch": "main",
+  "keep": [
+    "apps/mobile/",
+    "packages/brand/",
+    "packages/contracts/",
+    "packages/i18n/",
+    "packages/logging/",
+    "packages/team-client/",
+    "packages/telemetry/",
+    "packages/user-errors/",
+    "patches/",
+    "scripts/development-secrets.ts",
+    "scripts/mobile-android.ts",
+    "scripts/mobile-codegen.ts",
+    "scripts/mobile-ios.ts",
+    "scripts/mobile-share-sender.ts",
+    "scripts/type-checker.ts",
+    "tools/biome/",
+    "tools/ui-foundation/",
+    ".editorconfig",
+    ".gitattributes",
+    ".gitignore",
+    ".nvmrc",
+    "biome.full.json",
+    "biome.json",
+    "bun.lock",
+    "bunfig.toml",
+    "LICENSE",
+    "NOTICE",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "package.json",
+    "tsconfig.base.json"
+  ],
+  "remove": [],
+  "own": [
+    ".fork/",
+    ".github/workflows/upstream-sync.yml",
+    "README.md",
+    "FORK.md"
+  ],
+  "postSync": [
+    "node",
+    ".fork/post-sync.mjs"
+  ],
+  "check": "bun run typecheck:mobile"
+}
