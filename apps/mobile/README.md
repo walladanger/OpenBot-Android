@@ -174,14 +174,14 @@ bun run mobile -- --tunnel
 
 The native connection and the hidden Expo DOM component use the same Team client. If the WebRTC
 channels are still closed two seconds after Signal is ready, the client can also try the
-[encrypted WebSocket relay](../../remote/README.md#team-relay). The host and Signal must support it.
+[encrypted WebSocket relay](https://github.com/nightly-labs/openbot/blob/main/remote/README.md#team-relay). The host and Signal must support it.
 The client starts authentication on the first available path. A new attempt can use WebRTC again.
 Expo Go on Android does not include `@expo/dom-webview`, so there
 the component uses `react-native-webview`. Native builds link that package for HTML pages
 (`html-page-view.native.tsx`), and iOS also uses it for the PDF preview (`pdf-preview.ios.tsx`). An Android
 build from before it was linked shows HTML pages with no scripts.
 
-Remote connection recovery starts the first attempt immediately. The [Team client](../../docs/architecture/team-api.md)
+Remote connection recovery starts the first attempt immediately. The [Team client](https://github.com/nightly-labs/openbot/blob/main/docs/architecture/team-api.md)
 sets the time between retries. The agent list shows `Reconnecting`
 beside the server-list button in the header, with a smaller attempt counter and retry countdown below.
 The status disappears once connected. Chat shows a compact, centered `Reconnecting · x/5 · m:ss`
@@ -922,7 +922,7 @@ One-time setup:
 7. Commit `apps/mobile/google-services.json`, the Firebase file of the Android app
    `run.openbot.mobile`. `app.config.js` adds it when it exists. Without it the build has no Firebase,
    and Android gets no notifications. The file has public identifiers only. The account service has
-   the key that sends (`FCM_SERVICE_ACCOUNT` in [the account service](../auth-api/README.md)).
+   the key that sends (`FCM_SERVICE_ACCOUNT` in [the account service](https://github.com/nightly-labs/openbot/blob/main/apps/auth-api/README.md)).
 
 After this workflow is merged into `main`, run from the repository root:
 
@@ -945,7 +945,7 @@ The bundle has no Android Auto: Google Play permits its templated messaging cate
 internal and closed testing tracks, and refuses a production release that has it. To give testers
 Android Auto, select `android_auto`. The workflow then uses the `production-android-auto` profile.
 Never promote such a build to production; build the release again without `android_auto`. See
-[Android Auto](../../docs/architecture/car-play.md#android-auto).
+[Android Auto](https://github.com/nightly-labs/openbot/blob/main/docs/architecture/car-play.md#android-auto).
 
 A successful workflow means Google Play accepted the bundle on the selected track. Fastlane does not
 upload store metadata, screenshots or release notes. Write the release notes in Play Console.
@@ -1120,7 +1120,7 @@ One-time setup:
 
 An over-the-air (OTA) update sends a new JavaScript bundle to the phones that have a store binary.
 It needs no store review. The phones get it from OpenBot's own update server,
-[`apps/mobile-updates`](../mobile-updates/README.md) at `https://updates.openbot.run`, not from EAS
+[`apps/mobile-updates`](https://github.com/nightly-labs/openbot/blob/main/apps/mobile-updates/README.md) at `https://updates.openbot.run`, not from EAS
 Update. `expo-updates` is the client in the app.
 
 Version 1.4.8 and earlier binaries ask Expo's server and get no update. A binary cannot change its
@@ -1143,7 +1143,7 @@ store build:
 - A native dependency, and a file in the root `patches/` folder.
 - The share extension code (`src/features/share/extension/share-sender.ts`).
 - The names that iOS shows for the widgets and shortcuts, and their translations
-  (`plugins/native-names.json`). See [docs/i18n.md](../../docs/i18n.md#names-that-ios-shows).
+  (`plugins/native-names.json`). See [docs/i18n.md](https://github.com/nightly-labs/openbot/blob/main/docs/i18n.md#names-that-ios-shows).
 
 `mobile:release:patch` changes `version`, so it starts a new runtime version. An update goes only to
 the store version that `app.json` has now.
@@ -1268,7 +1268,7 @@ other files stay for the next store version. See
 
 ### One-time setup of over-the-air updates
 
-1. The update server: see [its README](../mobile-updates/README.md#deployment).
+1. The update server: see [its README](https://github.com/nightly-labs/openbot/blob/main/apps/mobile-updates/README.md#deployment).
 2. In GitHub repository settings, the `release-mobile-ota` environment has the deployment branches
    `main` and `mobile-hotfix/*`. Add required reviewers there if a second person must approve each
    publish.
@@ -1445,4 +1445,4 @@ Live Activity, voice, agent template and opt-out events, `entry_point` on pairin
 `usage_viewed`. The generation comes from `ANALYTICS_GENERATIONS.mobile` in `@openbot/telemetry`.
 The file queue holds at most 1,000 reports, 1 MiB, and seven days, and sends only after a local
 write succeeds. Foreground and host reconnection trigger retries. Opt-out and account changes
-clear this queue. See [the analytics contract](../../ANALYTICS.md#reliable-error-reports).
+clear this queue. See [the analytics contract](https://github.com/nightly-labs/openbot/blob/main/ANALYTICS.md#reliable-error-reports).
