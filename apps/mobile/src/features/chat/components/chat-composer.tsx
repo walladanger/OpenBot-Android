@@ -90,6 +90,7 @@ import {
   syncComposerField,
   typedComposerField,
 } from "../model/composer-field";
+import { composerFanPose } from "../model/composer-image-fan";
 import { applyMarkdownListEdit, markdownListReturn } from "../model/composer-lists";
 import { largePastedText } from "../model/composer-paste";
 import { createComposerSendGate } from "../model/composer-send";
@@ -114,7 +115,7 @@ const FIELD_INSET = 16;
 const BAR_INSET = 16;
 const TOOLBAR_HEIGHT = COMPOSER_TOOLBAR_HEIGHT;
 const FIELD_VERTICAL_PADDING = COMPOSER_FIELD_VERTICAL_PADDING;
-const ATTACHMENT_BLOCK_HEIGHT = 120;
+const ATTACHMENT_BLOCK_HEIGHT = 128;
 const SHAPE_DURATION = 120;
 const CONTROL_SIZE = 40;
 const TOOLBAR_PADDING = 8;
@@ -444,6 +445,8 @@ export const ChatComposer = memo(function ChatComposer({
   const fieldTextHeight = tallField ? wrap.height : Math.min(MAX_INPUT_LINES, wrap.lines) * lineHeight;
   const fieldHeight = Math.max(TOOLBAR_HEIGHT, fieldTextHeight + FIELD_VERTICAL_PADDING);
   const attachmentsOpen = files.length > 0;
+  const imageCount = files.filter((item) => item.mimeType.startsWith("image/")).length;
+  const fannedImages = imageCount > 1 && imageCount === files.length;
   const reducedMotion = useReducedMotion();
   const shapeDuration = reducedMotion ? 0 : SHAPE_DURATION;
   const resizes = useMotionPreference("composerResize");
@@ -1074,7 +1077,7 @@ export const ChatComposer = memo(function ChatComposer({
                   horizontal
                   keyboardShouldPersistTaps="handled"
                   showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ gap: 8, paddingHorizontal: 8, paddingTop: 8 }}
+                  contentContainerStyle={{ gap: fannedImages ? 0 : 8, paddingHorizontal: 8, paddingTop: 8 }}
                 >
                   {files.map((item, index) => (
                     <ComposerAttachmentTile
@@ -1085,6 +1088,7 @@ export const ChatComposer = memo(function ChatComposer({
                       disabled={preparing}
                       foreground={foreground}
                       raised={raised}
+                      fan={fannedImages ? composerFanPose(index, files.length) : null}
                       onPreview={() => {
                         void haptics.impact("soft");
                         setPreviewId(item.id);
