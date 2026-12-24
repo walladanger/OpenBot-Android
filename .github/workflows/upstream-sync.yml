@@ -20,8 +20,7 @@ on:
         default: main
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: upstream-sync
@@ -31,6 +30,10 @@ jobs:
   sync:
     if: github.repository_owner == 'walladanger'
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
     env:
       BASE: main
       SYNC: upstream-sync
@@ -54,7 +57,9 @@ jobs:
 
       - name: Rebuild from upstream
         id: sync
-        run: node .fork/sync-upstream.mjs --ref "${{ inputs.ref || 'main' }}"
+        env:
+          REF: ${{ inputs.ref || 'main' }}
+        run: node .fork/sync-upstream.mjs --ref "$REF"
 
       - name: Check the result
         id: check
@@ -67,17 +72,19 @@ jobs:
 
       - name: Push and open the pull request
         if: steps.sync.outputs.changed != '0'
+        env:
+          SHORT: ${{ steps.sync.outputs.short }}
+          VERSION: ${{ steps.sync.outputs.version }}
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
         run: |
-          short="${{ steps.sync.outputs.short }}"
-          version="${{ steps.sync.outputs.version }}"
-          git commit -q -m "chore: sync upstream OpenBot ${version} (${short})"
+          git commit -q -m "chore: sync upstream OpenBot ${VERSION} (${SHORT})"
           git push --force origin "HEAD:refs/heads/$SYNC"
-          if [ "${{ steps.check.outcome }}" = "success" ]; then
+          if [ "$CHECK_OUTCOME" = "success" ]; then
             result="Install and the check in .fork/config.json passed."
           else
             result="**The install or the check in .fork/config.json failed.** See the run log before merging."
           fi
-          body="Rebuilds this repo from nightly-labs/openbot \`${short}\` (version ${version}).
+          body="Rebuilds this repo from nightly-labs/openbot \`${SHORT}\` (version ${VERSION}).
 
           ${result}
 
@@ -85,12 +92,14 @@ jobs:
 
           Merge with **Create a merge commit** (not squash), so your edits branch can merge main afterwards."
           if gh pr list --repo "$GITHUB_REPOSITORY" --head "$SYNC" --base "$BASE" --state open --json number --jq '.[0].number' | grep -q .; then
-            gh pr edit "$SYNC" --repo "$GITHUB_REPOSITORY" --title "chore: sync upstream OpenBot ${version} (${short})" --body "$body"
+            gh pr edit "$SYNC" --repo "$GITHUB_REPOSITORY" --title "chore: sync upstream OpenBot ${VERSION} (${SHORT})" --body "$body"
           else
             gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "$SYNC" \
-              --title "chore: sync upstream OpenBot ${version} (${short})" --body "$body"
+              --title "chore: sync upstream OpenBot ${VERSION} (${SHORT})" --body "$body"
           fi
 
       - name: Nothing to do
         if: steps.sync.outputs.changed == '0'
-        run: echo "Already matches upstream ${{ steps.sync.outputs.short }}."
+        env:
+          SHORT: ${{ steps.sync.outputs.short }}
+        run: echo "Already matches upstream $SHORT."
