@@ -1,0 +1,174 @@
+{
+  "name": "openbot-android",
+  "version": "0.95.0",
+  "description": "OpenBot for Android phones: the mobile app from OpenBot, without the desktop app.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": [
+      "apps/mobile",
+      "packages/brand",
+      "packages/contracts",
+      "packages/i18n",
+      "packages/logging",
+      "packages/team-client",
+      "packages/telemetry",
+      "packages/user-errors"
+    ],
+    "catalog": {
+      "@noble/hashes": "2.5.0",
+      "@paper-design/shaders": "0.0.80",
+      "@cloudflare/workers-types": "5.20261023.1",
+      "@fontsource-variable/inter": "5.3.0",
+      "@kobalte/core": "2.0.0-alpha.0",
+      "@norbert_bodziony/bloub": "0.9.0",
+      "@openpanel/web": "1.4.2",
+      "@solidjs/signals": "2.0.3",
+      "@solidjs/testing-library": "1.0.0-rc.2",
+      "@solidjs/vite-plugin": "3.0.1",
+      "@solidjs/web": "2.0.3",
+      "@speed-highlight/core": "2.2.3",
+      "@tailwindcss/vite": "4.3.5",
+      "@testing-library/jest-dom": "7.0.1",
+      "@types/d3-array": "3.2.2",
+      "@types/d3-hierarchy": "3.1.7",
+      "@types/d3-sankey": "0.12.5",
+      "@types/d3-scale": "4.0.9",
+      "@types/d3-shape": "3.2.0",
+      "@types/node": "24.19.2",
+      "class-variance-authority": "0.7.1",
+      "d3-array": "3.2.4",
+      "d3-hierarchy": "3.1.2",
+      "d3-sankey": "0.12.3",
+      "d3-scale": "4.0.2",
+      "d3-shape": "3.2.0",
+      "fflate": "0.8.3",
+      "jose": "6.2.13",
+      "jsdom": "30.0.1",
+      "katex": "0.19.1",
+      "marked": "18.4.1",
+      "marked-cjk-friendly": "0.1.3",
+      "mermaid": "12.4.1",
+      "pdfjs-dist": "6.5.438",
+      "smol-toml": "1.9.0",
+      "tailwindcss": "4.3.5",
+      "typescript": "7.0.2",
+      "vite": "8.3.8",
+      "vitest": "4.1.12",
+      "wrangler": "4.152.0",
+      "yaml": "2.9.1",
+      "zod": "4.6.7",
+      "solid-sonner": "1.0.0",
+      "solid-recharts": "1.0.1",
+      "qrcode": "^1.5.4",
+      "@tanstack/hotkeys": "1.0.0",
+      "@tanstack/solid-hotkeys": "1.0.0",
+      "@tanstack/virtual-core": "3.19.7",
+      "effect": "4.2.1",
+      "@cacheable/node-cache": "1.7.6",
+      "@hapi/boom": "9.1.4",
+      "@noble/curves": "2.4.0",
+      "async-mutex": "0.5.0",
+      "long": "5.3.2",
+      "lru-cache": "11.5.3",
+      "music-metadata": "11.16.1",
+      "p-queue": "9.3.5",
+      "pino": "9.14.0",
+      "protobufjs": "7.6.6"
+    }
+  },
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "mobile": "bun run --cwd apps/mobile start",
+    "mobile:android": "bun run --cwd apps/mobile android",
+    "mobile:android:build:local": "bun run --cwd apps/mobile android:build:local",
+    "mobile:android:release:play": "bun run --cwd apps/mobile android:release:play",
+    "mobile:ios": "bun run --cwd apps/mobile ios",
+    "mobile:ios:rocketsim": "bun run --cwd apps/mobile ios:rocketsim",
+    "mobile:ios:build:local": "bun run --cwd apps/mobile ios:build:local",
+    "mobile:ios:release:testflight": "bun run --cwd apps/mobile ios:release:testflight",
+    "mobile:lint": "biome check --config-path=biome.full.json --max-diagnostics=none apps/mobile/src",
+    "mobile:typecheck": "bun run typecheck:mobile",
+    "mobile:doctor": "bun run --cwd apps/mobile doctor",
+    "typecheck:mobile": "bun run --cwd apps/mobile typecheck",
+    "test": "vitest run --config .fork/vitest.config.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.13",
+    "@openbot/brand": "workspace:*",
+    "@openbot/contracts": "workspace:*",
+    "@openbot/i18n": "workspace:*",
+    "@openbot/logging": "workspace:*",
+    "@openbot/team-client": "workspace:*",
+    "@openbot/telemetry": "workspace:*",
+    "@openbot/user-errors": "workspace:*",
+    "@types/node": "catalog:",
+    "tsrs": "0.16.0-ts7.1.0-dev.20260929",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "patchedDependencies": {
+    "expo@58.1.2": "patches/expo@58.1.2.patch",
+    "expo-splash-screen@58.0.15": "patches/expo-splash-screen@58.0.15.patch",
+    "react-native-keyboard-controller@1.22.7": "patches/react-native-keyboard-controller@1.22.7.patch",
+    "@react-native-masked-view/masked-view@0.3.2": "patches/@react-native-masked-view%2Fmasked-view@0.3.2.patch",
+    "react-native-reserved-regions@0.2.0": "patches/react-native-reserved-regions@0.2.0.patch",
+    "react-native-screens@4.31.0": "patches/react-native-screens@4.31.0.patch",
+    "react-native-reanimated@4.7.1": "patches/react-native-reanimated@4.7.1.patch",
+    "expo-widgets@58.0.32": "patches/expo-widgets@58.0.32.patch",
+    "react-native-worklets@0.13.0": "patches/react-native-worklets@0.13.0.patch",
+    "@expo/ui@58.1.1": "patches/@expo%2Fui@58.1.1.patch",
+    "expo-image@58.0.19": "patches/expo-image@58.0.19.patch",
+    "@openpanel/react-native@1.5.0": "patches/@openpanel%2Freact-native@1.5.0.patch",
+    "@expo/cli@58.1.24": "patches/@expo%2Fcli@58.1.24.patch",
+    "@bacons/apple-targets@5.0.0": "patches/@bacons%2Fapple-targets@5.0.0.patch",
+    "expo-camera@58.0.14": "patches/expo-camera@58.0.14.patch",
+    "expo-background-task@58.0.14": "patches/expo-background-task@58.0.14.patch",
+    "react-native-gesture-handler@3.3.0": "patches/react-native-gesture-handler@3.3.0.patch",
+    "expo-image-loader@58.0.3": "patches/expo-image-loader@58.0.3.patch",
+    "expo-document-picker@58.0.5": "patches/expo-document-picker@58.0.5.patch",
+    "expo-router@58.0.35": "patches/expo-router@58.0.35.patch",
+    "expo-speech-recognition@58.2.0": "patches/expo-speech-recognition@58.2.0.patch",
+    "expo-network@58.0.6": "patches/expo-network@58.0.6.patch",
+    "expo-sharing@58.0.24": "patches/expo-sharing@58.0.24.patch",
+    "@legendapp/list@3.9.4": "patches/@legendapp%2Flist@3.9.4.patch"
+  },
+  "trustedDependencies": [
+    "electron-winstaller",
+    "esbuild",
+    "workerd"
+  ],
+  "overrides": {
+    "shell-quote": "1.12.0",
+    "proxy-addr": "2.0.8",
+    "cross-spawn": "7.1.2",
+    "@cloudflare/vite-plugin": {
+      "ws": "8.23.0"
+    },
+    "@react-native/dev-middleware": {
+      "ws": "7.5.14"
+    },
+    "app-builder-lib": {
+      "tar": "8.1.6"
+    },
+    "metro": {
+      "ws": "7.5.14"
+    },
+    "miniflare": {
+      "ws": "8.23.0"
+    },
+    "node-gyp": {
+      "tar": "8.1.6"
+    },
+    "react-devtools-core": {
+      "ws": "7.5.14"
+    },
+    "react-native": {
+      "ws": "7.5.14"
+    }
+  }
+}
