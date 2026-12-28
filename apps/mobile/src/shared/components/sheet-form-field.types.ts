@@ -19,6 +19,7 @@ export interface SheetFormFieldProps {
   compact?: boolean;
   hideLabel?: boolean;
   textAlign?: "left" | "center" | "right";
+  allowedText?: (value: string) => string;
   onChangeText: (value: string) => void;
   onSubmitEditing?: () => void;
   placeholder?: string;
