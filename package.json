@@ -1,6 +1,6 @@
 {
   "name": "openbot-android",
-  "version": "0.95.0",
+  "version": "0.96.9",
   "description": "OpenBot for Android phones: the mobile app from OpenBot, without the desktop app.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
@@ -32,14 +32,12 @@
       "@tailwindcss/vite": "4.3.5",
       "@testing-library/jest-dom": "7.0.1",
       "@types/d3-array": "3.2.2",
-      "@types/d3-hierarchy": "3.1.7",
       "@types/d3-sankey": "0.12.5",
       "@types/d3-scale": "4.0.9",
       "@types/d3-shape": "3.2.0",
       "@types/node": "24.19.2",
       "class-variance-authority": "0.7.1",
       "d3-array": "3.2.4",
-      "d3-hierarchy": "3.1.2",
       "d3-sankey": "0.12.3",
       "d3-scale": "4.0.2",
       "d3-shape": "3.2.0",
@@ -91,6 +89,7 @@
     "mobile:ios:rocketsim": "bun run --cwd apps/mobile ios:rocketsim",
     "mobile:ios:build:local": "bun run --cwd apps/mobile ios:build:local",
     "mobile:ios:release:testflight": "bun run --cwd apps/mobile ios:release:testflight",
+    "mobile:release:build": "gh workflow run release-mobile.yml --ref main",
     "mobile:lint": "biome check --config-path=biome.full.json --max-diagnostics=none apps/mobile/src",
     "mobile:typecheck": "bun run typecheck:mobile",
     "mobile:doctor": "bun run --cwd apps/mobile doctor",
@@ -114,10 +113,11 @@
   "patchedDependencies": {
     "expo@58.1.2": "patches/expo@58.1.2.patch",
     "expo-splash-screen@58.0.15": "patches/expo-splash-screen@58.0.15.patch",
-    "react-native-keyboard-controller@1.22.7": "patches/react-native-keyboard-controller@1.22.7.patch",
+    "react-native-keyboard-controller@1.22.8": "patches/react-native-keyboard-controller@1.22.8.patch",
     "@react-native-masked-view/masked-view@0.3.2": "patches/@react-native-masked-view%2Fmasked-view@0.3.2.patch",
     "react-native-reserved-regions@0.2.0": "patches/react-native-reserved-regions@0.2.0.patch",
     "react-native-screens@4.31.0": "patches/react-native-screens@4.31.0.patch",
+    "react-native@0.88.2": "patches/react-native@0.88.2.patch",
     "react-native-reanimated@4.7.1": "patches/react-native-reanimated@4.7.1.patch",
     "expo-widgets@58.0.32": "patches/expo-widgets@58.0.32.patch",
     "react-native-worklets@0.13.0": "patches/react-native-worklets@0.13.0.patch",
@@ -135,7 +135,7 @@
     "expo-speech-recognition@58.2.0": "patches/expo-speech-recognition@58.2.0.patch",
     "expo-network@58.0.6": "patches/expo-network@58.0.6.patch",
     "expo-sharing@58.0.24": "patches/expo-sharing@58.0.24.patch",
-    "@legendapp/list@3.9.4": "patches/@legendapp%2Flist@3.9.4.patch"
+    "@legendapp/list@3.10.0": "patches/@legendapp%2Flist@3.10.0.patch"
   },
   "trustedDependencies": [
     "electron-winstaller",

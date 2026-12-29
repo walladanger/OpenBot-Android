@@ -17,6 +17,7 @@
     "scripts/mobile-ios.ts",
     "scripts/mobile-share-sender.ts",
     "scripts/type-checker.ts",
+    "scripts/work-slots.ts",
     "tools/biome/",
     "tools/ui-foundation/",
     ".editorconfig",
