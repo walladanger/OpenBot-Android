@@ -6,6 +6,12 @@ export const messages = {
   "status.agent.followUpsFailedReason": "Проверка GitHub для последнего коммита завершилась ошибкой.",
   "status.agent.followUpsMeetingReason": "Участники: {people}",
   "status.agent.mcpToolApproval": "Использовать приложение {app}: {tool}",
+  "status.agent.choiceLimit": {
+    one: "Выберите не более {count}.",
+    few: "Выберите не более {count}.",
+    many: "Выберите не более {count}.",
+    other: "Выберите не более {count}.",
+  },
   "status.agent.mcpConsentAllowOnce": "Разрешить один раз",
   "status.agent.mcpConsentAllowOnceDetail": "Разрешить этот запрос {name}.",
   "status.agent.mcpConsentAllowAlways": "Всегда разрешать",
@@ -14,6 +20,9 @@ export const messages = {
     "Больше не спрашивать об этом инструменте. Другие инструменты {name} могут по-прежнему спрашивать.",
   "status.agent.mcpConsentDecline": "Не разрешать",
   "status.agent.mcpConsentDeclineDetail": "Доступ останется заблокированным.",
+  "status.agent.appConsentQuestion": "Разрешить {name} использовать приложение {app}?",
+  "status.agent.appConsentAllowOnceDetail": "Только в этот раз.",
+  "status.agent.appConsentDeclineDetail": "Это не будет выполнено.",
   "status.agent.claudeWriteOutside":
     "Запись в {path}: это вне рабочего пространства агента, общей папки и временных папок.",
   "status.agent.contextCleared": "Контекст сброшен. С этого места начинается новый чат.",
@@ -37,6 +46,8 @@ export const messages = {
     "Пропущено: предыдущий запуск ждёт свободных ресурсов на компьютере, где работает OpenBot",
   "status.agent.routineSkippedRunWaitsProvider": "Пропущено: предыдущий запуск ждёт запуска провайдера",
   "status.agent.routineSkippedUsageLimit": "Пропущено: достигнут лимит использования",
+  "status.agent.routineSkippedTooLate":
+    "Пропущено: следующее время запуска наступило раньше, чем этот запуск смог начаться",
   "status.agent.routineSkippedNotRunning": "Пропущено: OpenBot не был запущен",
   "status.agent.routineSkippedFailures":
     "Пропущено: последние запуски завершились с ошибкой, поэтому OpenBot запускает эту задачу реже",
@@ -87,6 +98,8 @@ export const messages = {
   "status.agent.modelSwitchedForNoAnswer": "{previous} завершил ход без ответа. Переключено на {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "У {previous} закончились кредиты. Выполнено переключение на {model}. Чтобы снова использовать эту модель, пополните кредиты и выберите её.",
+  "status.agent.modelSwitchedForSpentKey":
+    "У сохранённого ключа Gemini API закончились кредиты. Выполнено переключение на {model}. Ключ используется вместо вашего тарифа Google. Пополните кредиты ключа или удалите ключ в настройках, чтобы использовать тариф Google. Затем снова выберите {previous}.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google отключил этот аккаунт Google для Gemini. Выполнено переключение на {model}. Чтобы попросить Google снова включить аккаунт: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -111,6 +124,8 @@ export const messages = {
   "status.agent.creditMediaChannel":
     "Результат появится в канале {channel}, и его увидит каждый участник этого сервера, который читает канал.",
   "status.agent.creditsHoldBalance": "Будет потрачено кредитов: {credits}. Баланс: {balance}.",
+  "status.agent.creditsHoldPaidOnly":
+    "Будет потрачено кредитов: {credits}. Баланс: {balance}. Бесплатные кредиты ({free}) не подходят для {model}.",
   "status.agent.creditsHoldAgentsOff": "Агенты на этом сервере не могут использовать кредиты.",
   "status.agent.screenCapturePermissionNext": "Затем macOS может попросить вас разрешить OpenBot запись экрана.",
   "status.agent.screenCaptureDisplay": "Сделать снимок дисплея {name} и отправить изображение модели агента.",
@@ -121,6 +136,22 @@ export const messages = {
     "Оплатить {amount} на {site} сохранённой картой {card}: {item}. После вашего одобрения агенты могут использовать эту карту на этом сайте в пределах лимитов карты. Удалить сайт можно в разделе «Параметры сервера > Vault».",
   "status.agent.vaultCardFillNoAmount":
     "Заполнить данные сохранённой карты {card} на {site}. На странице нет суммы. После вашего одобрения агенты могут использовать эту карту на этом сайте в пределах лимитов карты. Удалить сайт можно в разделе «Параметры сервера > Vault».",
+  "status.agent.vaultCardPaymentAsk":
+    "Оплатить {amount} на {site} сохранённой картой {card}: {item}.\n{reason}\n{detail}",
+  "status.agent.vaultCardFillAsk":
+    "Заполнить данные сохранённой карты {card} на {site}. На странице нет суммы.\n{reason}\n{detail}",
+  "status.agent.vaultCardSites": "Удалить одобренные сайты можно в разделе «Параметры сервера > Vault».",
+  "status.agent.vaultCardNewSite":
+    "Этот сайт ещё не одобрен для этой карты. После вашего одобрения платежи в пределах лимитов карты здесь не будут требовать подтверждения.",
+  "status.agent.vaultCardNewSiteOverLimit":
+    "Этот сайт ещё не одобрен для этой карты, и платёж превышает лимит карты. После вашего одобрения платежи в пределах лимитов здесь не будут требовать подтверждения.",
+  "status.agent.vaultCardNewForm":
+    "Платёжная форма на этом сайте ещё не одобрена для этой карты. После вашего одобрения платежи в пределах лимитов карты здесь не будут требовать подтверждения.",
+  "status.agent.vaultCardNewFormOverLimit":
+    "Платёжная форма на этом сайте ещё не одобрена для этой карты, и платёж превышает лимит карты. После вашего одобрения платежи в пределах лимитов здесь не будут требовать подтверждения.",
+  "status.agent.vaultCardNoAmount": "Без суммы OpenBot не может проверить лимиты карты.",
+  "status.agent.vaultCardOverPayment": "Сумма превышает лимит карты на один платёж.",
+  "status.agent.vaultCardOverDay": "С этим платежом карта превысит дневной лимит.",
   "status.agent.vaultCardUsed": "Данные карты {card} заполнены на {site}, сумма {amount}: {item}",
   "status.agent.solveSecurityCheck":
     "Разрешить этому агенту проходить проверки безопасности (CAPTCHA) на {site}. После одобрения он будет делать это и в следующих и регулярных задачах. Чтобы отменить, удалите запись памяти о {site} в настройках агента. Отклоните, чтобы пройти эту проверку самостоятельно.",
@@ -159,6 +190,8 @@ export const messages = {
   "status.agent.addFolders": "Разрешить {agent} изменять файлы в {folders}.",
   "status.agent.newAgentFolders": "Создать агента {agent} и разрешить ему изменять файлы в {folders}.",
   "status.agent.feedbackSending": "Отправка отзыва команде OpenBot…",
+  "status.agent.workflowCreate": "Создать рабочий процесс {title} с указанными шагами.",
+  "status.agent.workflowChange": "Изменить рабочий процесс {title}, как указано в списке.",
   "status.agent.workflowDelete":
     "Удалить рабочий процесс {title} вместе с его запусками и версиями. Его открытые шаги остановятся.",
   "status.agent.deleteAgents": "Удалить {agents} вместе с их чатами и файлами. Это нельзя отменить.",
@@ -198,8 +231,14 @@ export const messages = {
     "Веб-поиск не завершился. Попросите меня снова. Если он опять не удастся, проверьте ChatGPT в разделе «Параметры сервера → Провайдеры».",
   "status.agent.meetStepCamera": "Подготовка камеры аватара.",
   "status.agent.meetStepOpen": "Открытие встречи.",
+  "status.agent.meetStepComputer":
+    "Повторная попытка через компьютер участника, потому что Google Meet отклонил гостя.",
   "status.agent.meetStepName": "Ввод имени гостя {guest}.",
   "status.agent.meetStepRequest": "Запрос доступа к Google Meet от имени {guest}.",
+  "status.agent.meetRefused":
+    "Google Meet отклонил гостя и не указал причину. Нажмите «Reconnect», чтобы повторить попытку.",
+  "status.agent.meetRecorded":
+    "Google Meet записывает или расшифровывает этот звонок, поэтому агент не может присоединиться. Попросите организатора остановить запись или расшифровку, затем нажмите «Reconnect».",
   "status.agent.meetNotStarted": "Звонок Google Meet не начался. Повторите попытку через несколько минут.",
   "status.agent.meetStoppedAt": "Google Meet остановился на этом шаге: {detail}",
   "status.agent.meetStoppedWaiting": "Google Meet остановился во время ожидания подключения: {guest}.",
@@ -272,6 +311,7 @@ export const messages = {
   "status.agent.teammateAnswered": "На этот вопрос отвечает {name}.",
   "status.agent.uiBlockClosedByMessage": "Закрыто новым сообщением",
   "status.agent.emailClosedByMessage": "Письмо не отправлено. Закрыто новым сообщением.",
+  "status.agent.emailNotSent": "OpenBot не отправил это письмо. {reason}",
   "status.agent.vaultPasswordNotSaved": "Пароль не сохранён в Vault: {name}",
   "status.agent.apiKeyScope.label": "Сохранить для",
   "status.agent.apiKeyScope.vault": "Все агенты (Vault)",
@@ -286,6 +326,9 @@ export const messages = {
   "status.agent.health.submit": "Отправить",
   "status.agent.health.shared": "Данные о здоровье отправлены",
   "status.agent.health.saved": "Сохранено в «Здоровье»",
+  "status.agent.health.lateDenied": "Нет разрешения в «Здоровье»: {entries}",
+  "status.agent.health.lateFailed": "Не сохранено в «Здоровье»: {entries}",
+  "status.agent.health.lateTyped": "Ответ введён в карточке. Спросите меня о нём в этом чате.",
   "status.agent.nextStepContinues": "Агент остановился перед следующим шагом. Он продолжает ({current} из {limit}).",
   "status.agent.planContinues": "В плане есть незавершённые шаги. Агент продолжает ({current} из {limit}).",
   "status.agent.planStopped":
@@ -336,6 +379,12 @@ export const messages = {
   "status.agent.gmailSend.cancel": "Не отправлять",
   "status.agent.gmailSend.sendAlways": "Отправить и больше не спрашивать",
   "status.agent.gmailSend.automaticTitle": "Отправка этого письма",
+  "status.agent.emailSend.signature": "Подпись",
+  "status.agent.emailSend.noSignature": "Нет. У этого почтового ящика нет подписи по умолчанию.",
+  "status.agent.emailSend.signatureUnread": "Нет. OpenBot не смог прочитать подписи.",
+  "status.agent.emailSend.original": "Исходное сообщение",
+  "status.agent.emailSend.originalNewPeople": "Не добавлено. Одного из получателей нет в исходном письме.",
+  "status.agent.emailSend.originalTooLong": "Не добавлено. Для него не хватает места.",
   "status.agent.questionLateSkipped": "Пропускаю этот вопрос.",
   "status.agent.channelAssignedTo": "Назначено: {name}.",
   "status.agent.channelContinuedWith": "{name} продолжает текущую работу.",

@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/nightly-labs/openbot.git",
   "ref": "main",
-  "commit": "91895a99630f20f0104724cfabbf58da423909ae",
-  "committed": "2026-12-28T17:50:00Z",
-  "version": "0.96.9"
+  "commit": "8d8c62b8655f51e58e93715f68901d69c0f0d3c7",
+  "committed": "2027-01-02T14:36:43Z",
+  "version": "0.99.0"
 }
