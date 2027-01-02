@@ -1,9 +1,11 @@
 import type { ChatChartType } from "@openbot/contracts/chat-chart";
+import type { DashboardFilter } from "@openbot/contracts/ipc";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { WebView } from "react-native-webview";
 import { useUniwind } from "uniwind";
 import { useText } from "@/shared/lib/text";
+import { clearChartTooltips, registerChartTooltip } from "./chart-tooltips";
 import { CHART_VIEW_DOCUMENT } from "./chart-view-document.generated";
 
 const PAGE_ADDRESS = "about:blank";
@@ -16,17 +18,14 @@ export function chartScrolls(type: ChatChartType | null): boolean {
   return type !== null && SCROLLED_CHART_TYPES.has(type);
 }
 
+const NO_FILTERS: readonly DashboardFilter[] = [];
 const HIDDEN_FRAME = { height: 0, overflow: "hidden" } as const;
-const shownCharts = new Map<symbol, () => void>();
-
-export function clearChartTooltips(except?: symbol): void {
-  for (const [id, clear] of shownCharts) if (id !== except) clear();
-}
 
 type ChartPhase = "loading" | "shown" | "unavailable";
 
 interface ChartViewInput {
   source: string;
+  filters: readonly DashboardFilter[];
   title: string;
   height: number;
   narrow: boolean;
@@ -42,12 +41,14 @@ function showScript(input: ChartViewInput): string {
 
 export function ChartView({
   source,
+  filters = NO_FILTERS,
   title,
   height,
   scroll,
   unavailable,
 }: {
   source: string;
+  filters?: readonly DashboardFilter[] | undefined;
   title: string;
   height: number;
   scroll: boolean;
@@ -56,6 +57,8 @@ export function ChartView({
   const { locale } = useText();
   const { theme } = useUniwind();
   const webView = useRef<WebView<object>>(null);
+  const restarted = useRef(false);
+  const [restarts, setRestarts] = useState(0);
   const [ready, setReady] = useState(false);
   const [phase, setPhase] = useState<ChartPhase>("loading");
   const [contentHeight, setContentHeight] = useState<number | null>(null);
@@ -63,6 +66,7 @@ export function ChartView({
   const input = useMemo<ChartViewInput>(
     () => ({
       source,
+      filters: filters.map(({ tabId: _tabId, ...filter }) => filter),
       title,
       height,
       narrow: false,
@@ -71,7 +75,7 @@ export function ChartView({
       formatLocale: locale,
       scheme: theme === "dark" ? "dark" : "light",
     }),
-    [source, title, height, scroll, locale, theme],
+    [source, filters, title, height, scroll, locale, theme],
   );
 
   useEffect(() => {
@@ -80,10 +84,7 @@ export function ChartView({
 
   useEffect(() => {
     if (!ready) return;
-    shownCharts.set(chartId, () => webView.current?.injectJavaScript(CLEAR_SCRIPT));
-    return () => {
-      shownCharts.delete(chartId);
-    };
+    return registerChartTooltip(chartId, () => webView.current?.injectJavaScript(CLEAR_SCRIPT));
   }, [ready, chartId]);
 
   const failed = phase === "unavailable";
@@ -99,6 +100,7 @@ export function ChartView({
         importantForAccessibility={failed ? "no-hide-descendants" : "auto"}
       >
         <WebView
+          key={restarts}
           ref={webView}
           source={{ html: CHART_VIEW_DOCUMENT, baseUrl: PAGE_ADDRESS }}
           originWhitelist={["*"]}
@@ -121,8 +123,10 @@ export function ChartView({
             const measured = HEIGHT_MESSAGE.exec(message)?.[1];
             if (measured) setContentHeight(Number(measured));
             else if (message === "ready") setReady(true);
-            else if (message === "shown") setPhase("shown");
-            else if (message === "pinned") clearChartTooltips(chartId);
+            else if (message === "shown") {
+              restarted.current = false;
+              setPhase("shown");
+            } else if (message === "pinned") clearChartTooltips(chartId);
             else if (message === "unavailable") setPhase("unavailable");
           }}
           onContentProcessDidTerminate={() => {
@@ -132,8 +136,10 @@ export function ChartView({
           }}
           onRenderProcessGone={() => {
             setReady(false);
+            if (restarted.current) return setPhase("unavailable");
+            restarted.current = true;
             setPhase("loading");
-            webView.current?.reload();
+            setRestarts((count) => count + 1);
           }}
           onShouldStartLoadWithRequest={(request) =>
             request.url === PAGE_ADDRESS || request.url.startsWith(`${PAGE_ADDRESS}#`)

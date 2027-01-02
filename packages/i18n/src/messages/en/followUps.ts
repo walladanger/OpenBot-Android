@@ -22,15 +22,20 @@ export const messages = defineMessages("followUps", {
   "followUps.waiting": "Replies",
   "followUps.goal": "Next steps",
   "followUps.idea": "Ideas",
-  "followUps.commitmentDetail": "“Your quote is due at 3. Want a draft?”",
-  "followUps.waitingDetail": "“Did Maya approve the budget?”",
+  "followUps.commitmentDetail":
+    "“Your quote is due at 3. Want a draft?” With no date, only the primary agent can message you.",
+  "followUps.waitingDetail":
+    "Save open replies. With no date, only the primary agent or a failed GitHub check can alert you.",
   "followUps.replyApproved": "{person} approved “{subject}”.",
   "followUps.replyReceived": "{person} replied about “{subject}”.",
   "followUps.replyUnconfirmed": "I could not confirm a reply from {person} about “{subject}” by the deadline.",
   "followUps.replyRequest": "Hi {person}, any news on “{subject}”?",
-  "followUps.goalDetail": "“Want a checklist for your launch?”",
+  "followUps.goalDetail": "Save next steps. With no date, only the primary agent can message you.",
   "followUps.ideaDetail": "Save suggestions for later without sending alerts.",
   "followUps.agentChats": "Agent chats",
+  "followUps.channels": "Channels",
+  "followUps.channelsDetail":
+    "Only your messages in the checked channels are a source. If you clear a channel, OpenBot does not use it.",
   "followUps.checkNow": "Check now",
   "followUps.sourceNotice":
     "Your model provider sees parts of your messages and your priorities. Checks can use your plan or credits. OpenBot never sends drafts.",
@@ -187,8 +192,10 @@ export const messages = defineMessages("followUps", {
   "followUps.attentionLow": "Daily summary",
   "followUps.attentionHigh": "Early",
   "followUps.attentionOffDetail": "Follow-ups stay in the list.",
-  "followUps.attentionLowDetail": "One summary when your alert hours start. An urgent item can still come alone.",
-  "followUps.attentionNormalDetail": "Alerts come close to the deadline.",
+  "followUps.attentionLowDetail":
+    "One summary when your alert hours start. An urgent item can still come alone. A deadline with no time usually sends no alert.",
+  "followUps.attentionNormalDetail":
+    "Alerts come close to the deadline. A deadline with no time usually sends no alert.",
   "followUps.attentionHighDetail": "Alerts come sooner, also for items that are due on a day with no time.",
   "followUps.calendar": "Check calendar meetings",
   "followUps.calendars": "Calendar",

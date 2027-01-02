@@ -18,6 +18,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.mcpSignInPageDeclineDetail": "The request stops.",
   "status.agent.mcpToolApproval": "Use the {app} app: {tool}",
   "status.agent.elicitationMoreOptions": "More choices: {options}. To select one, type it as your answer.",
+  "status.agent.choiceLimit": { one: "Choose only {count}.", other: "Choose up to {count}." },
   "status.agent.mcpConsentAllowOnce": "Allow once",
   "status.agent.mcpConsentAllowOnceDetail": "Allow this {name} request.",
   "status.agent.mcpConsentAllowAlways": "Always allow",
@@ -25,6 +26,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.mcpConsentAllowAlwaysToolDetail": "Don't ask again for this tool. Other {name} tools can still ask.",
   "status.agent.mcpConsentDecline": "Don't allow",
   "status.agent.mcpConsentDeclineDetail": "Keep access blocked.",
+  "status.agent.appConsentQuestion": "Allow {name} to use the {app} app?",
+  "status.agent.appConsentAllowOnceDetail": "Only this time.",
+  "status.agent.appConsentDeclineDetail": "It will not happen.",
   "status.agent.planApprovalHeader": "Plan approval",
   "status.agent.planApprovalEmpty": "The agent did not write a plan.",
   "status.agent.planApprovalDetail": "Approve the plan to let the agent build it. To change it, write what to change.",
@@ -52,6 +56,7 @@ export const messages = defineMessages("status.agent", {
     "Skipped: the last run waits for free capacity on the computer that runs OpenBot",
   "status.agent.routineSkippedRunWaitsProvider": "Skipped: the last run waits for the provider to start",
   "status.agent.routineSkippedUsageLimit": "Skipped: usage limit reached",
+  "status.agent.routineSkippedTooLate": "Skipped: the next time slot came before this run could start",
   "status.agent.routineSkippedNotRunning": "Skipped: OpenBot was not running",
   "status.agent.routineSkippedFailures": "Skipped: the last runs failed, so OpenBot runs this routine less often",
   "status.agent.routinePausedNotice": "OpenBot paused the routine “{name}” because its runs kept failing.",
@@ -95,6 +100,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.modelSwitchedForNoAnswer": "{previous} ended the turn with no answer. Switched to {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "{previous} has no credits left. Switched to {model}. To use it again, add credits and then select it.",
+  "status.agent.modelSwitchedForSpentKey":
+    "Your saved Gemini API key has no credits left. Switched to {model}. The key is used instead of your Google plan. Add credits to the key, or remove the key in Settings to use your Google plan. Then select {previous} again.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google disabled this Google account for Gemini. Switched to {model}. To ask Google to enable the account again: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -123,6 +130,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.creditMediaLateFile": "Its file is {file}",
   "status.agent.creditMediaLateFailed": "The video or image that you started was not made. {reason}",
   "status.agent.creditsHoldBalance": "This uses {credits} credits, and the balance is {balance} credits.",
+  "status.agent.creditsHoldPaidOnly":
+    "This uses {credits} credits, and the balance is {balance} credits. {model} does not take free credits ({free}).",
   "status.agent.creditsHoldAgentsOff": "Agents on this server cannot use credits.",
   "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for OpenBot.",
   "status.agent.screenCaptureDisplay": "Capture the display {name} and send the image to the agent's model.",
@@ -133,6 +142,21 @@ export const messages = defineMessages("status.agent", {
     "Pay {amount} to {site} with the saved card {card}: {item}. After you approve, agents can use this card on this site within the limits of the card. Remove the site in Server settings > Vault.",
   "status.agent.vaultCardFillNoAmount":
     "Fill the saved card {card} on {site}. The page shows no amount. After you approve, agents can use this card on this site within the limits of the card. Remove the site in Server settings > Vault.",
+  "status.agent.vaultCardPaymentAsk": "Pay {amount} to {site} with the saved card {card}: {item}.\n{reason}\n{detail}",
+  "status.agent.vaultCardFillAsk":
+    "Fill the saved card {card} on {site}. The page shows no amount.\n{reason}\n{detail}",
+  "status.agent.vaultCardSites": "You can remove approved sites in Server settings > Vault.",
+  "status.agent.vaultCardNewSite":
+    "This site is not approved for this card yet. After you approve, payments within the card limits do not ask here.",
+  "status.agent.vaultCardNewSiteOverLimit":
+    "This site is not approved for this card yet, and the payment is over a card limit. After you approve, payments within the limits do not ask here.",
+  "status.agent.vaultCardNewForm":
+    "The payment form on this site is not approved for this card yet. After you approve, payments within the card limits do not ask here.",
+  "status.agent.vaultCardNewFormOverLimit":
+    "The payment form on this site is not approved for this card yet, and the payment is over a card limit. After you approve, payments within the limits do not ask here.",
+  "status.agent.vaultCardNoAmount": "OpenBot cannot check the card limits without an amount.",
+  "status.agent.vaultCardOverPayment": "This is over the card limit for one payment.",
+  "status.agent.vaultCardOverDay": "This payment puts the card over its daily limit.",
   "status.agent.vaultCardUsed": "Filled the card {card} on {site} for {amount}: {item}",
   "status.agent.solveSecurityCheck":
     "Let this agent solve the security checks (CAPTCHAs) of {site}. After you allow it, it also does this in later tasks and routines. To stop it, delete the memory for {site} in the agent's settings. Deny to solve this check yourself.",
@@ -183,6 +207,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.newAgentFolders": "Make the agent {agent} and let it change files in {folders}.",
   "status.agent.feedbackPreparing": "Preparing your feedback…",
   "status.agent.feedbackSending": "Sending your feedback to the OpenBot team…",
+  "status.agent.workflowCreate": "Create the workflow {title} with the listed steps.",
+  "status.agent.workflowChange": "Change the workflow {title} as listed.",
   "status.agent.workflowDelete": "Delete the workflow {title} with its runs and versions. Its open steps stop.",
   "status.agent.deleteAgents": "Delete {agents} with their chats and files. You cannot undo this.",
   "status.agent.deleteAgentsWithProviderHistory":
@@ -257,6 +283,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetJoining": "Joining Google Meet as {guest}. Use /meet leave to cancel.",
   "status.agent.meetStepCamera": "Getting the avatar camera ready.",
   "status.agent.meetStepOpen": "Opening the meeting.",
+  "status.agent.meetStepComputer": "Trying again through a member's computer, because Google Meet refused the guest.",
   "status.agent.meetStepName": "Entering the guest name {guest}.",
   "status.agent.meetStepRequest": "Requesting access to Google Meet as {guest}.",
   "status.agent.meetStepAdmit": "Asked to join. Admit {guest} in Google Meet.",
@@ -266,6 +293,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetGap": "Some speech could not be transcribed.",
   "status.agent.meetGuestBlocked":
     "Google Meet did not let {guest} ask to join. Google can block guests that it thinks are automated.",
+  "status.agent.meetRefused": "Google Meet refused the guest and did not say why. Select Reconnect to try again.",
+  "status.agent.meetRecorded":
+    "Google Meet is recording or transcribing this call, so the agent cannot join. Ask the host to stop the recording or transcription, then select Reconnect.",
   "status.agent.meetAdmitTimeout": "Nobody admitted {guest} in 3 minutes.",
   "status.agent.meetModel": "Google Meet transcription model — {modelId}",
   "status.agent.meetModelFallback": "The selected speech model is unavailable. This call now uses local Parakeet.",
@@ -288,6 +318,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetSwitching": "Switching to {target}…",
   "status.agent.meetUpdating": "I’ll use your correction…",
   "status.agent.meetCancelled": "I’ve cancelled that request.",
+  "status.agent.meetMentionNeeded":
+    "I answered several messages in a row. For another answer, start your message with @{name}.",
   "status.agent.meetReviewing": "Reading the meeting notes…",
   "status.agent.meetThinking": "I’m working on your question…",
   "status.agent.meetSending": "Sending the reply to Meet…",
@@ -366,6 +398,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.teammateAnswered": "{name} answered this question.",
   "status.agent.uiBlockClosedByMessage": "Closed by a new message",
   "status.agent.emailClosedByMessage": "The email was not sent. Closed by a new message.",
+  "status.agent.emailNotSent": "OpenBot did not send this email. {reason}",
   "status.agent.vaultAdded": "Saved to Vault: {name}",
   "status.agent.vaultUpdated": "Changed in Vault: {name}",
   "status.agent.vaultDeleted": "Deleted from Vault: {name}",
@@ -384,6 +417,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.health.submit": "Send",
   "status.agent.health.shared": "Health data shared",
   "status.agent.health.saved": "Saved to Apple Health",
+  "status.agent.health.lateDenied": "Not allowed in Apple Health: {entries}",
+  "status.agent.health.lateFailed": "Not saved to Apple Health: {entries}",
+  "status.agent.health.lateTyped": "I typed an answer in the card. Ask me for it in this chat.",
   "status.agent.vaultExpiryHint": "MM/YY",
   "status.agent.vaultField.website": "Website",
   "status.agent.vaultField.username": "Username or email",
@@ -448,6 +484,12 @@ export const messages = defineMessages("status.agent", {
   "status.agent.gmailSend.cancel": "Don't send",
   "status.agent.gmailSend.sendAlways": "Send, don't ask again",
   "status.agent.gmailSend.automaticTitle": "Sending this email",
+  "status.agent.emailSend.signature": "Signature",
+  "status.agent.emailSend.noSignature": "None. This mailbox has no default signature.",
+  "status.agent.emailSend.signatureUnread": "None. OpenBot could not read the signatures.",
+  "status.agent.emailSend.original": "Original message",
+  "status.agent.emailSend.originalNewPeople": "Not included. A recipient is not in the original email.",
+  "status.agent.emailSend.originalTooLong": "Not included. There is no room for it.",
   "status.agent.importedChatTitle": "Imported chat",
   "status.agent.takeoverLateCompleted":
     "I finished the browser takeover in tab {tabId}. Take a fresh snapshot and continue.",

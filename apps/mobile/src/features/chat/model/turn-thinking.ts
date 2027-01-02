@@ -102,7 +102,7 @@ export function turnTimes(
   const clock: TurnClock = {};
   for (const message of messages) {
     if (message.turnId !== turnId) continue;
-    const at = messageTime(message.createdAt);
+    const at = messageTime(message.sentAt ?? message.createdAt);
     if (!Number.isFinite(at)) continue;
     tick(clock, message, at, isAgentAnswer(message) || isTurnThought(message));
   }
@@ -166,7 +166,7 @@ function tallyTurns<T>(
     } else if (answer) {
       if (turn.answerId === null || !chatVisualReply(message)) turn.answerId = entry.rowId;
     } else if (silentAnswer(message)) turn.silent = true;
-    const at = messageTime(message.createdAt);
+    const at = messageTime(message.sentAt ?? message.createdAt);
     if (!Number.isFinite(at)) continue;
     tick(turn, message, at, thought || answer);
   }
@@ -281,7 +281,7 @@ export function channelTurnSummaries(
 ): ReadonlyMap<string, TurnStepsSummary> {
   const authors = new Map<string, string>();
   const turns = tallyTurns(messages, bubbles, (entry) => {
-    if (entry.author.kind !== "agent" || (entry.superseded && entry.message.itemType === "commentary")) return null;
+    if (entry.author.kind !== "agent") return null;
     if (entry.message.turnId) authors.set(entry.message.turnId, entry.author.id);
     return { rowId: entry.id, message: entry.message };
   });

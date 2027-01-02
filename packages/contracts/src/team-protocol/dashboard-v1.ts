@@ -2,6 +2,9 @@ import {
   type DashboardAction,
   type DashboardCard,
   type DashboardCardBody,
+  type DashboardCardButton,
+  type DashboardFilter,
+  type DashboardFilterOption,
   type DashboardStatBody,
   decodeDashboardRefreshResult,
   decodeDashboardSnapshot,
@@ -16,6 +19,9 @@ export const DASHBOARD_CAPABILITY = "dashboard-v1";
 export const DASHBOARD_NUMBER_FORMS_CAPABILITY = "dashboard-number-forms-v1";
 export const DASHBOARD_SPARKLINE_CAPABILITY = "dashboard-sparkline-v1";
 export const DASHBOARD_REFRESH_CAPABILITY = "dashboard-refresh-v1";
+export const DASHBOARD_BUTTONS_CAPABILITY = "dashboard-buttons-v1";
+export const DASHBOARD_CARD_TABS_CAPABILITY = "dashboard-card-tabs-v1";
+export const DASHBOARD_FILTERS_CAPABILITY = "dashboard-filters-v1";
 export const DASHBOARD_ROUTES = {
   read: "/v1/dashboard",
   actions: "/v1/dashboard/actions",
@@ -64,6 +70,12 @@ function bodyJson(body: DashboardCardBody): TeamProtocolV2Json {
   }
 }
 
+function buttonJson({ label, message, place, primary }: DashboardCardButton): TeamProtocolV2Json {
+  const json: { [key: string]: TeamProtocolV2Json } = { label, message, place };
+  if (primary) json.primary = primary;
+  return json;
+}
+
 function cardJson(card: DashboardCard): TeamProtocolV2Json {
   const json: { [key: string]: TeamProtocolV2Json } = {
     id: card.id,
@@ -75,11 +87,30 @@ function cardJson(card: DashboardCard): TeamProtocolV2Json {
     updatedAt: card.updatedAt,
   };
   if (card.request !== undefined) json.request = card.request;
+  if (card.buttons !== undefined) json.buttons = card.buttons.map(buttonJson);
   if (card.refresh !== undefined)
     json.refresh =
       card.refresh.failure === undefined
         ? { everySeconds: card.refresh.everySeconds }
         : { everySeconds: card.refresh.everySeconds, failure: card.refresh.failure };
+  if (card.tabId !== undefined) json.tabId = card.tabId;
+  return json;
+}
+
+function filterOptionJson({ value, label }: DashboardFilterOption): TeamProtocolV2Json {
+  return label === undefined ? { value } : { value, label };
+}
+
+function filterJson(filter: DashboardFilter): TeamProtocolV2Json {
+  const json: { [key: string]: TeamProtocolV2Json } = {
+    id: filter.id,
+    key: filter.key,
+    label: filter.label,
+    kind: filter.kind,
+    value: filter.value,
+  };
+  if (filter.options !== undefined) json.options = filter.options.map(filterOptionJson);
+  if (filter.tabId !== undefined) json.tabId = filter.tabId;
   return json;
 }
 
@@ -91,12 +122,31 @@ function actionJson(action: DashboardAction): TeamProtocolV2Json {
       return { type: action.type, cardId: action.cardId, cols: action.cols, rows: action.rows };
     case "remove":
       return { type: action.type, cardId: action.cardId };
+    case "place":
+      return { type: action.type, cardId: action.cardId, tabId: action.tabId };
+    case "add-tab":
+    case "rename-tab":
+      return { type: action.type, tabId: action.tabId, name: action.name };
+    case "move-tab":
+      return { type: action.type, tabId: action.tabId, beforeTabId: action.beforeTabId };
+    case "remove-tab":
+      return { type: action.type, tabId: action.tabId };
+    case "set-filter":
+      return { type: action.type, filterId: action.filterId, value: action.value };
+    case "clear-filters":
+      return { type: action.type, tabId: action.tabId };
   }
 }
 
 const snapshot: AdminDecoder = (input) => {
   const decoded = decodeDashboardSnapshot(input);
-  return { revision: decoded.revision, cards: decoded.cards.map(cardJson) };
+  const json: { [key: string]: TeamProtocolV2Json } = {
+    revision: decoded.revision,
+    cards: decoded.cards.map(cardJson),
+  };
+  if (decoded.tabs) json.tabs = decoded.tabs.map(({ id, name }) => ({ id, name }));
+  if (decoded.filters) json.filters = decoded.filters.map(filterJson);
+  return json;
 };
 const action: AdminDecoder = (input) => actionJson(parseDashboardAction(input));
 const refresh: AdminDecoder = (input) => ({ cardId: parseDashboardRefreshRequest(input).cardId });

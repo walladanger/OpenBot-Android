@@ -20,6 +20,7 @@ import { withChannelTaskWaits } from "./channel-task-waits-v1";
 import { withChannelTaskWaitsV2 } from "./channel-task-waits-v2";
 import { withChannelTaskWaitsV3 } from "./channel-task-waits-v3";
 import { withChannelTaskWaitsV4 } from "./channel-task-waits-v4";
+import { withChannelVoiceRecording } from "./channel-voice-recording-v1";
 import { CHANNEL_ROUTES, channelRequest, channelResponse, isChannelRoute } from "./channels-v1";
 import { isChannelHistoryExtentRoute, withChannelHistoryExtent } from "./history-extent-v1";
 import { isMcpSignInListRoute, mcpManyServersResponse, mcpManySignInsResponse } from "./mcp-many-servers-v1";
@@ -38,6 +39,7 @@ import { isRoutineResultsRoute, routineResultsWhatsAppResponse } from "./routine
 import { storageResponseWithShared } from "./storage-shared-v1";
 import { isStorageRoute, storageRequest } from "./storage-v1";
 import { withStorageWorkflowFiles } from "./storage-workflow-files-v1";
+import { withAgentTaskTurnStarts } from "./turn-started-at-v1";
 import type { TeamProtocolV2Json } from "./webrtc-framing";
 
 export interface TeamSideRouteOptions {
@@ -46,9 +48,11 @@ export interface TeamSideRouteOptions {
   routineCards?: boolean;
   agentTaskUiBlocks?: boolean;
   promptMultiSelect?: boolean;
+  turnStartedAt?: boolean;
   channelIsolation?: boolean;
   channelPicture?: boolean;
   channelBrowser?: boolean;
+  channelVoiceRecording?: boolean;
   channelTaskRetry?: boolean;
   channelParallelLimit?: boolean;
   channelAssignmentLimit?: boolean;
@@ -72,6 +76,7 @@ export const TEAM_SIDE_ROUTE_WRITE_OPTIONS: TeamSideRouteOptions = {
   channelIsolation: true,
   channelPicture: true,
   channelBrowser: true,
+  channelVoiceRecording: true,
   channelTaskRetry: true,
   channelParallelLimit: true,
   channelAssignmentLimit: true,
@@ -86,6 +91,7 @@ export const TEAM_SIDE_ROUTE_RESPONSE_OPTIONS: TeamSideRouteOptions = {
   routineCards: true,
   agentTaskUiBlocks: true,
   promptMultiSelect: true,
+  turnStartedAt: true,
   channelSeenSubtasks: true,
   channelTaskWaits: true,
   channelTaskWaitsV2: true,
@@ -116,7 +122,8 @@ const CHANNEL_CODEC: TeamSideRouteCodec = {
     const projected = channelRequest(path, value);
     const isolated = options?.channelIsolation ? withChannelDraftIsolation(path, projected, value) : projected;
     const pictured = options?.channelPicture ? withChannelDraftPicture(path, isolated, value) : isolated;
-    return options?.channelBrowser ? withChannelDraftBrowser(path, pictured, value) : pictured;
+    const browser = options?.channelBrowser ? withChannelDraftBrowser(path, pictured, value) : pictured;
+    return options?.channelVoiceRecording ? withChannelVoiceRecording(path, browser, value) : browser;
   },
   response: (path, status, value, options) => {
     const base = channelResponse(path, status, value);
@@ -244,9 +251,11 @@ export function teamSideRouteCodec(path: string): TeamSideRouteCodec | null {
             options?.promptMultiSelect && status < 400
               ? withAgentTaskPromptMultiSelect(path, withBlocks, value)
               : withBlocks;
+          const withTimes =
+            options?.turnStartedAt && status < 400 ? withAgentTaskTurnStarts(path, multiSelect, value) : multiSelect;
           return options?.channelStoppedWork && status < 400
-            ? withChannelStoppedWork(path, multiSelect, value)
-            : multiSelect;
+            ? withChannelStoppedWork(path, withTimes, value)
+            : withTimes;
         },
       }
     : null;

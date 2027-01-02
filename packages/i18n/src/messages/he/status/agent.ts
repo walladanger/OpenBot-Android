@@ -6,6 +6,11 @@ export const messages = {
   "status.agent.followUpsFailedReason": "בדיקת GitHub נכשלה בקומיט האחרון.",
   "status.agent.followUpsMeetingReason": "עם {people}",
   "status.agent.mcpToolApproval": "שימוש באפליקציה {app}: {tool}",
+  "status.agent.choiceLimit": {
+    one: "יש לבחור אפשרות אחת בלבד.",
+    two: "אפשר לבחור עד שתי אפשרויות.",
+    other: "אפשר לבחור עד {count} אפשרויות.",
+  },
   "status.agent.mcpConsentAllowOnce": "אישור פעם אחת",
   "status.agent.mcpConsentAllowOnceDetail": "אישור הבקשה הזו של {name}.",
   "status.agent.mcpConsentAllowAlways": "אישור תמיד",
@@ -13,6 +18,9 @@ export const messages = {
   "status.agent.mcpConsentAllowAlwaysToolDetail": "לא לשאול שוב על הכלי הזה. כלים אחרים של {name} עדיין יכולים לשאול.",
   "status.agent.mcpConsentDecline": "לא לאשר",
   "status.agent.mcpConsentDeclineDetail": "הגישה תישאר חסומה.",
+  "status.agent.appConsentQuestion": "לאפשר ל-{name} להשתמש באפליקציה {app}?",
+  "status.agent.appConsentAllowOnceDetail": "רק הפעם.",
+  "status.agent.appConsentDeclineDetail": "זה לא יקרה.",
   "status.agent.claudeWriteOutside": "כתיבה אל {path}, מחוץ לסביבת העבודה של הסוכן, לתיקייה המשותפת ולתיקיות הזמניות.",
   "status.agent.contextCleared": "ההקשר נוקה. צ'אט חדש מתחיל כאן.",
   "status.agent.instructionsChanged": "עדכן את ההוראות שלו",
@@ -32,6 +40,7 @@ export const messages = {
     "דולגה ריצה: הריצה הקודמת ממתינה למשאבים פנויים במחשב שמריץ את OpenBot",
   "status.agent.routineSkippedRunWaitsProvider": "דולגה ריצה: הריצה הקודמת ממתינה להפעלת הספק",
   "status.agent.routineSkippedUsageLimit": "דולגה ריצה: הגעת למכסת השימוש",
+  "status.agent.routineSkippedTooLate": "דולגה ריצה: מועד ההפעלה הבא הגיע לפני שהריצה הזו יכלה להתחיל",
   "status.agent.routineSkippedNotRunning": "דולגה ריצה: OpenBot לא פעל",
   "status.agent.routineSkippedFailures":
     "דולגה ריצה: הריצות האחרונות נכשלו, ולכן OpenBot מריץ את השגרה הזו לעיתים רחוקות יותר",
@@ -74,6 +83,8 @@ export const messages = {
   "status.agent.modelSwitchedForNoAnswer": "{previous} סיים את התור בלי תשובה. עבר אל {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "ל-{previous} לא נשארו קרדיטים. עבר ל-{model}. כדי להשתמש בו שוב, הוסף קרדיטים ואז בחר בו.",
+  "status.agent.modelSwitchedForSpentKey":
+    "למפתח ה-API השמור של Gemini לא נשארו קרדיטים. עבר ל-{model}. המפתח משמש במקום תוכנית Google שלך. יש להוסיף קרדיטים למפתח, או להסיר את המפתח בהגדרות כדי להשתמש בתוכנית Google שלך. אחר כך יש לבחור שוב ב-{previous}.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google השביתה את חשבון Google הזה עבור Gemini. עבר ל-{model}. כדי לבקש מ-Google להפעיל שוב את החשבון: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -96,6 +107,8 @@ export const messages = {
   "status.agent.creditVideoApproval": "יצירת סרטון עם {model}. זה עולה {credits} קרדיטים.",
   "status.agent.creditMediaChannel": "התוצאה מוצגת בערוץ {channel}, וכל חבר בשרת הזה שקורא את הערוץ יכול לראות אותה.",
   "status.agent.creditsHoldBalance": "זה משתמש ב-{credits} קרדיטים, והיתרה היא {balance} קרדיטים.",
+  "status.agent.creditsHoldPaidOnly":
+    "זה משתמש ב-{credits} קרדיטים, והיתרה היא {balance} קרדיטים. אי אפשר לשלם על {model} בקרדיטים חינמיים ({free}).",
   "status.agent.creditsHoldAgentsOff": "סוכנים בשרת הזה לא יכולים להשתמש בקרדיטים.",
   "status.agent.screenCapturePermissionNext": "לאחר מכן macOS עשוי לבקש ממך לאפשר ל-OpenBot את Screen Recording.",
   "status.agent.screenCaptureDisplay": "צילום התצוגה {name} ושליחת התמונה אל המודל של הסוכן.",
@@ -106,6 +119,20 @@ export const messages = {
     "תשלום של {amount} ל-{site} בכרטיס השמור {card}: {item}. אחרי האישור שלך, סוכנים יוכלו להשתמש בכרטיס הזה באתר הזה במסגרת מגבלות הכרטיס. אפשר להסיר את האתר בהגדרות השרת > כספת.",
   "status.agent.vaultCardFillNoAmount":
     "מילוי הכרטיס השמור {card} ב-{site}. הדף לא מציג סכום. אחרי האישור שלך, סוכנים יוכלו להשתמש בכרטיס הזה באתר הזה במסגרת מגבלות הכרטיס. אפשר להסיר את האתר בהגדרות השרת > כספת.",
+  "status.agent.vaultCardPaymentAsk": "תשלום של {amount} ל-{site} בכרטיס השמור {card}: {item}.\n{reason}\n{detail}",
+  "status.agent.vaultCardFillAsk": "מילוי הכרטיס השמור {card} ב-{site}. הדף לא מציג סכום.\n{reason}\n{detail}",
+  "status.agent.vaultCardSites": "אפשר להסיר אתרים מאושרים בהגדרות השרת > כספת.",
+  "status.agent.vaultCardNewSite":
+    "האתר הזה עדיין לא אושר לכרטיס הזה. אחרי האישור שלך, תשלומים במסגרת מגבלות הכרטיס לא יבקשו אישור כאן.",
+  "status.agent.vaultCardNewSiteOverLimit":
+    "האתר הזה עדיין לא אושר לכרטיס הזה, והתשלום חורג ממגבלה של הכרטיס. אחרי האישור שלך, תשלומים במסגרת המגבלות לא יבקשו אישור כאן.",
+  "status.agent.vaultCardNewForm":
+    "טופס התשלום באתר הזה עדיין לא אושר לכרטיס הזה. אחרי האישור שלך, תשלומים במסגרת מגבלות הכרטיס לא יבקשו אישור כאן.",
+  "status.agent.vaultCardNewFormOverLimit":
+    "טופס התשלום באתר הזה עדיין לא אושר לכרטיס הזה, והתשלום חורג ממגבלה של הכרטיס. אחרי האישור שלך, תשלומים במסגרת המגבלות לא יבקשו אישור כאן.",
+  "status.agent.vaultCardNoAmount": "בלי סכום, OpenBot לא יכול לבדוק את מגבלות הכרטיס.",
+  "status.agent.vaultCardOverPayment": "הסכום חורג ממגבלת הכרטיס לתשלום אחד.",
+  "status.agent.vaultCardOverDay": "עם התשלום הזה הכרטיס חורג מהמגבלה היומית.",
   "status.agent.vaultCardUsed": "הכרטיס {card} מולא ב-{site} עבור {amount}: {item}",
   "status.agent.solveSecurityCheck":
     "לאפשר לסוכן הזה לפתור את בדיקות האבטחה (CAPTCHA) של {site}. לאחר האישור, הוא יעשה זאת גם במשימות ובשגרות הבאות. כדי להפסיק, יש למחוק את הזיכרון של {site} בהגדרות הסוכן. אפשר לדחות כדי לפתור את הבדיקה הזו בעצמך.",
@@ -142,6 +169,8 @@ export const messages = {
   "status.agent.addFolders": "לאפשר ל-{agent} לשנות קבצים ב-{folders}.",
   "status.agent.newAgentFolders": "ליצור את הסוכן {agent} ולאפשר לו לשנות קבצים ב-{folders}.",
   "status.agent.feedbackSending": "שולח את המשוב שלך לצוות OpenBot…",
+  "status.agent.workflowCreate": "יצירת תהליך העבודה {title} עם השלבים שברשימה.",
+  "status.agent.workflowChange": "שינוי תהליך העבודה {title} לפי הרשימה.",
   "status.agent.workflowDelete": "מחיקת תהליך העבודה {title} יחד עם ההרצות והגרסאות שלו. השלבים הפתוחים שלו ייעצרו.",
   "status.agent.deleteAgents": "מחיקת {agents} יחד עם הצ'אטים והקבצים שלהם. לא ניתן לבטל פעולה זו.",
   "status.agent.deleteAgentsWithProviderHistory":
@@ -177,8 +206,12 @@ export const messages = {
     "החיפוש באינטרנט לא הסתיים. בקשו ממני שוב. אם הוא ייכשל שוב, בדקו את ChatGPT בהגדרות השרת ← ספקים.",
   "status.agent.meetStepCamera": "מכין את מצלמת האווטאר.",
   "status.agent.meetStepOpen": "פותח את הפגישה.",
+  "status.agent.meetStepComputer": "מנסה שוב דרך המחשב של חבר, כי Google Meet דחה את האורח.",
   "status.agent.meetStepName": "מזין את שם האורח {guest}.",
   "status.agent.meetStepRequest": "מבקש גישה ל-Google Meet בשם {guest}.",
+  "status.agent.meetRefused": "Google Meet דחה את האורח ולא ציין סיבה. יש לבחור ב-“Reconnect” כדי לנסות שוב.",
+  "status.agent.meetRecorded":
+    "Google Meet מקליט או מתמלל את השיחה הזו, ולכן הסוכן לא יכול להצטרף. יש לבקש מהמארח להפסיק את ההקלטה או התמלול, ואז לבחור ב-“Reconnect”.",
   "status.agent.meetNotStarted": "שיחת Google Meet לא התחילה. אפשר לנסות שוב בעוד כמה דקות.",
   "status.agent.meetStoppedAt": "Google Meet נעצר בשלב הזה: {detail}",
   "status.agent.meetStoppedWaiting": "Google Meet נעצר בזמן ש-{guest} המתין להצטרף.",
@@ -254,6 +287,7 @@ export const messages = {
   "status.agent.teammateAnswered": "התשובה לשאלה הזאת התקבלה מ-{name}.",
   "status.agent.uiBlockClosedByMessage": "נסגר בגלל הודעה חדשה",
   "status.agent.emailClosedByMessage": "האימייל לא נשלח. נסגר בגלל הודעה חדשה.",
+  "status.agent.emailNotSent": "OpenBot לא שלח את האימייל הזה. {reason}",
   "status.agent.vaultAdded": "נשמר בכספת: {name}",
   "status.agent.vaultUpdated": "שונה בכספת: {name}",
   "status.agent.vaultDeleted": "נמחק מהכספת: {name}",
@@ -272,6 +306,9 @@ export const messages = {
   "status.agent.health.submit": "שליחה",
   "status.agent.health.shared": "נתוני הבריאות שותפו",
   "status.agent.health.saved": "נשמר ב״בריאות״",
+  "status.agent.health.lateDenied": "אין הרשאה ב״בריאות״: {entries}",
+  "status.agent.health.lateFailed": "לא נשמר ב״בריאות״: {entries}",
+  "status.agent.health.lateTyped": "הקלדתי תשובה בכרטיס. אפשר לשאול אותי עליה בצ'אט הזה.",
   "status.agent.vaultExpiryHint": "MM/YY",
   "status.agent.vaultField.website": "אתר",
   "status.agent.vaultField.username": "שם משתמש או אימייל",
@@ -334,6 +371,12 @@ export const messages = {
   "status.agent.gmailSend.cancel": "לא לשלוח",
   "status.agent.gmailSend.sendAlways": "לשלוח ולא לשאול שוב",
   "status.agent.gmailSend.automaticTitle": "האימייל הזה נשלח",
+  "status.agent.emailSend.signature": "חתימה",
+  "status.agent.emailSend.noSignature": "אין. לתיבת הדואר הזו אין חתימת ברירת מחדל.",
+  "status.agent.emailSend.signatureUnread": "אין. OpenBot לא הצליח לקרוא את החתימות.",
+  "status.agent.emailSend.original": "ההודעה המקורית",
+  "status.agent.emailSend.originalNewPeople": "לא נכללה. אחד הנמענים לא מופיע באימייל המקורי.",
+  "status.agent.emailSend.originalTooLong": "לא נכללה. אין מספיק מקום.",
   "status.agent.questionLateSkipped": "דילגתי על השאלה הזו.",
   "status.agent.channelAssignedTo": "הוקצה ל{name}.",
   "status.agent.channelContinuedWith": "{name} ממשיך את העבודה הקיימת.",
